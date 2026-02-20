@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "epstein-mod",
+  "version": "${version}",
+  "name": "Epstein Mod",
+  "description": "Adds cocaine as a consumable item with powerful buffs and debuffs",
+  "authors": [
+    "fedya"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/epstein-mod/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.fedya.epstein.EpsteinMod"
+    ]
+  },
+  "mixins": [
+    "epstein-mod.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.2",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

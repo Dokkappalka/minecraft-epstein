@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "bites=0": { "model": "epstein-mod:block/pizza_bites0" },
+    "bites=1": { "model": "epstein-mod:block/pizza_bites1" },
+    "bites=2": { "model": "epstein-mod:block/pizza_bites2" },
+    "bites=3": { "model": "epstein-mod:block/pizza_bites3" },
+    "bites=4": { "model": "epstein-mod:block/pizza_bites4" },
+    "bites=5": { "model": "epstein-mod:block/pizza_bites5" },
+    "bites=6": { "model": "epstein-mod:block/pizza_bites6" },
+    "bites=7": { "model": "epstein-mod:block/pizza_bites7" }
+  }
+}
