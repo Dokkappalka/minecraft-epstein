@@ -182,6 +182,24 @@ public class ModItems {
                     .spawnEgg(ModEntities.CHILD_ENTITY)
     );
 
+    // ==========================================
+    //  Яйцо призыва босса Эпштейна
+    // ==========================================
+
+    /**
+     * SpawnEggItem для EpsteinEntity.
+     *
+     * Аналогично яйцу ребёнка — вызываем .spawnEgg(EPSTEIN_ENTITY),
+     * чтобы яйцо знало, какого моба спавнить.
+     */
+    public static final Item EPSTEIN_SPAWN_EGG = register(
+            "epstein_spawn_egg",
+            SpawnEggItem::new,
+            new Item.Settings()
+                    .useItemPrefixedTranslationKey()
+                    .spawnEgg(ModEntities.EPSTEIN_ENTITY)
+    );
+
     /*
      * ==========================================
      *  TODO: Рецепт крафта пиццы
@@ -253,10 +271,11 @@ public class ModItems {
                     entries.add(PIZZA_SLICE);    // Кусочек пиццы
                 });
 
-        // Добавляем яйцо призыва во вкладку "Spawn Eggs" в Creative-инвентаре.
+        // Добавляем яйца призыва во вкладку "Spawn Eggs" в Creative-инвентаре.
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS)
                 .register(entries -> {
                     entries.add(CHILD_SPAWN_EGG);
+                    entries.add(EPSTEIN_SPAWN_EGG); // Яйцо босса
                 });
 
         EpsteinMod.LOGGER.info("Registered items for {}", EpsteinMod.MOD_ID);

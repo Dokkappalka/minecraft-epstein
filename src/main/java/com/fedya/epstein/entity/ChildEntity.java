@@ -147,7 +147,13 @@ public class ChildEntity extends PathAwareEntity {
         // Приоритет 1: плавать, чтобы не тонуть
         this.goalSelector.add(1, new SwimGoal(this));
 
-        // Приоритет 2: УБЕГАТЬ от игрока!
+        // Приоритет 2: УБЕГАТЬ ОТ ЭПШТЕЙНА — самая опасная угроза!
+        // Тот же FleeEntityGoal, но от EpsteinEntity (моб нашего мода).
+        // Радиус обнаружения 24 блока — немного больше, чем от игрока,
+        // потому что Эпштейн активно преследует ребёнка.
+        this.goalSelector.add(2, new FleeEntityGoal<>(this, EpsteinEntity.class, 24.0f, 1.2D, 1.5D));
+
+        // Приоритет 3: УБЕГАТЬ от игрока!
         // Аргументы FleeEntityGoal:
         //   this          — моб, который убегает
         //   PlayerEntity  — от кого убегать (класс сущности)
@@ -159,18 +165,18 @@ public class ChildEntity extends PathAwareEntity {
         // TODO: Если хочешь изменить скорость побега, меняй последние два параметра.
         //       Чтобы моб убегал медленнее игрока — поставь множитель < 1.3.
         //       Чтобы убегал быстрее — > 1.5.
-        this.goalSelector.add(2, new FleeEntityGoal<>(this, PlayerEntity.class, 16.0f, 1.2D, 1.5D));
+        this.goalSelector.add(3, new FleeEntityGoal<>(this, PlayerEntity.class, 16.0f, 1.2D, 1.5D));
 
-        // Приоритет 3: случайно бродить (если не убегает)
+        // Приоритет 4: случайно бродить (если не убегает)
         // 0.8D — скорость бродяжничества (спокойная)
-        this.goalSelector.add(3, new WanderAroundFarGoal(this, 0.8D));
+        this.goalSelector.add(4, new WanderAroundFarGoal(this, 0.8D));
 
-        // Приоритет 4: смотреть на ближайшего игрока
+        // Приоритет 5: смотреть на ближайшего игрока
         // 8.0f — расстояние, на котором смотрит
-        this.goalSelector.add(4, new LookAtEntityGoal(this, PlayerEntity.class, 8.0f));
+        this.goalSelector.add(5, new LookAtEntityGoal(this, PlayerEntity.class, 8.0f));
 
-        // Приоритет 5: оглядываться по сторонам (фоновая анимация)
-        this.goalSelector.add(5, new LookAroundGoal(this));
+        // Приоритет 6: оглядываться по сторонам (фоновая анимация)
+        this.goalSelector.add(6, new LookAroundGoal(this));
     }
 
     // ==========================================

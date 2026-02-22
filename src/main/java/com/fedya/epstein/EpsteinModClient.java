@@ -3,6 +3,8 @@ package com.fedya.epstein;
 import com.fedya.epstein.entity.ModEntities;
 import com.fedya.epstein.entity.client.ChildEntityModel;
 import com.fedya.epstein.entity.client.ChildEntityRenderer;
+import com.fedya.epstein.entity.client.EpsteinEntityModel;
+import com.fedya.epstein.entity.client.EpsteinEntityRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
@@ -48,6 +50,13 @@ public class EpsteinModClient implements ClientModInitializer {
                 ChildEntityModel::getTexturedModelData
         );
 
+        // Регистрируем слой модели босса Эпштейна.
+        // getTexturedModelData() создаёт геометрию игрока-подобной модели (UV 64×64).
+        EntityModelLayerRegistry.registerModelLayer(
+                EpsteinEntityModel.MODEL_LAYER,
+                EpsteinEntityModel::getTexturedModelData
+        );
+
         // ==========================================
         //  Регистрация рендереров сущностей
         // ==========================================
@@ -63,6 +72,14 @@ public class EpsteinModClient implements ClientModInitializer {
         EntityRendererRegistry.register(
                 ModEntities.CHILD_ENTITY,
                 ChildEntityRenderer::new
+        );
+
+        // Регистрируем рендерер для босса.
+        // Когда Minecraft нужно отрисовать EpsteinEntity,
+        // он создаст EpsteinEntityRenderer через фабрику.
+        EntityRendererRegistry.register(
+                ModEntities.EPSTEIN_ENTITY,
+                EpsteinEntityRenderer::new
         );
 
         EpsteinMod.LOGGER.info("Client initialized for {}", EpsteinMod.MOD_ID);

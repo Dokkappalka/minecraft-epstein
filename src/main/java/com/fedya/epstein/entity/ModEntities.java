@@ -59,6 +59,24 @@ public class ModEntities {
     );
 
     // ==========================================
+    //  Тип сущности — EpsteinEntity (босс)
+    // ==========================================
+
+    /**
+     * EntityType для босса Эпштейна.
+     *
+     * SpawnGroup.MONSTER — враждебный моб (спавнится в темноте).
+     * dimensions(0.6f, 1.8f) — хитбокс как у игрока.
+     * maxTrackingRange(80) — рендерится с большего расстояния (босс виден издалека).
+     */
+    public static final EntityType<EpsteinEntity> EPSTEIN_ENTITY = register(
+            "epstein_entity",
+            EntityType.Builder.create(EpsteinEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(0.6f, 1.8f)
+                    .maxTrackingRange(80)
+    );
+
+    // ==========================================
     //  Утилита для регистрации
     // ==========================================
 
@@ -99,6 +117,11 @@ public class ModEntities {
     public static void initialize() {
         // Регистрируем атрибуты для ChildEntity
         FabricDefaultAttributeRegistry.register(CHILD_ENTITY, ChildEntity.createChildAttributes());
+
+        // Регистрируем атрибуты для EpsteinEntity (босс)
+        // Без этого вызова игра крашнется при создании моба —
+        // entity не сможет найти свои атрибуты (HP, скорость и т.д.)
+        FabricDefaultAttributeRegistry.register(EPSTEIN_ENTITY, EpsteinEntity.createEpsteinAttributes());
 
         EpsteinMod.LOGGER.info("Registered entities for {}", EpsteinMod.MOD_ID);
     }

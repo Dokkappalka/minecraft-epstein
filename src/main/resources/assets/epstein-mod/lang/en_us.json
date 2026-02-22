@@ -3,5 +3,7 @@
   "block.epstein-mod.pizza": "Pizza",
   "item.epstein-mod.pizza_slice": "Pizza Slice",
   "entity.epstein-mod.child_entity": "Child",
-  "item.epstein-mod.child_spawn_egg": "Child Spawn Egg"
+  "item.epstein-mod.child_spawn_egg": "Child Spawn Egg",
+  "entity.epstein-mod.epstein_entity": "Epstein",
+  "item.epstein-mod.epstein_spawn_egg": "Epstein Spawn Egg"
 }
