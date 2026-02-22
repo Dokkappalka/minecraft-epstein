@@ -1,5 +1,6 @@
 package com.fedya.epstein;
 
+import com.fedya.epstein.entity.ModEntities;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -32,6 +33,10 @@ public class EpsteinMod implements ModInitializer {
         // потому что BlockItem (предмет пиццы) ссылается на ModBlocks.PIZZA.
         // Если ModBlocks не загружен — будет NullPointerException.
         ModBlocks.initialize();
+
+        // Инициализация мобов — должна быть ДО предметов,
+        // потому что SpawnEggItem ссылается на EntityType из ModEntities.
+        ModEntities.initialize();
 
         // Статическая инициализация класса ModItems:
         // Java загрузит класс и выполнит все static final поля,

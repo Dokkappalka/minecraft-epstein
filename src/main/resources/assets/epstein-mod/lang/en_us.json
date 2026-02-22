@@ -1,5 +1,7 @@
 {
   "item.epstein-mod.cocaine": "Cocaine",
   "block.epstein-mod.pizza": "Pizza",
-  "item.epstein-mod.pizza_slice": "Pizza Slice"
+  "item.epstein-mod.pizza_slice": "Pizza Slice",
+  "entity.epstein-mod.child_entity": "Child",
+  "item.epstein-mod.child_spawn_egg": "Child Spawn Egg"
 }

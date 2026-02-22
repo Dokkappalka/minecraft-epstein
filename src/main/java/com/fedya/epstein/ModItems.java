@@ -1,5 +1,6 @@
 package com.fedya.epstein;
 
+import com.fedya.epstein.entity.ModEntities;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.component.type.FoodComponent;
 import net.minecraft.entity.effect.StatusEffectInstance;
@@ -7,6 +8,7 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroups;
+import net.minecraft.item.SpawnEggItem;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
@@ -155,6 +157,31 @@ public class ModItems {
                     .useBlockPrefixedTranslationKey()
     );
 
+    // ==========================================
+    //  Яйцо призыва моба-ребёнка
+    // ==========================================
+
+    /**
+     * SpawnEggItem — яйцо призыва для ChildEntity.
+     *
+     * В 1.21.11 SpawnEggItem принимает только Item.Settings.
+     * Тип сущности указывается через метод .spawnEgg(EntityType),
+     * который внутри устанавливает компонент ENTITY_DATA.
+     * Без этого вызова яйцо не будет знать, какого моба спавнить,
+     * и будет иметь чёрно-фиолетовую текстуру (missing texture).
+     *
+     * .spawnEgg() также автоматически:
+     * - Задаёт правильную текстуру яйца
+     * - Регистрирует связь EntityType → SpawnEggItem в карте SPAWN_EGGS
+     */
+    public static final Item CHILD_SPAWN_EGG = register(
+            "child_spawn_egg",
+            SpawnEggItem::new,
+            new Item.Settings()
+                    .useItemPrefixedTranslationKey()
+                    .spawnEgg(ModEntities.CHILD_ENTITY)
+    );
+
     /*
      * ==========================================
      *  TODO: Рецепт крафта пиццы
@@ -224,6 +251,12 @@ public class ModItems {
                     entries.add(COCAINE);
                     entries.add(PIZZA);          // Целая пицца (BlockItem)
                     entries.add(PIZZA_SLICE);    // Кусочек пиццы
+                });
+
+        // Добавляем яйцо призыва во вкладку "Spawn Eggs" в Creative-инвентаре.
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS)
+                .register(entries -> {
+                    entries.add(CHILD_SPAWN_EGG);
                 });
 
         EpsteinMod.LOGGER.info("Registered items for {}", EpsteinMod.MOD_ID);
